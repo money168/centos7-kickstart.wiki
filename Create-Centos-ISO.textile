@@ -20,7 +20,7 @@ Validate the kickstart config
 #  ksvalidator ~/ks.cfg
  
 If the kickstart config validates ok, move it to the custom working directory
-#  mv ~/ks.cfg /tmp/cdrom/iso/ks.cfg
+#  cp ~/ks.cfg /tmp/cdrom/iso/ks.cfg
  
 Add a custom menu item
 #  vim /tmp/cdrom/iso/isolinux/isolinux.cfg
