@@ -1,0 +1,74 @@
+CentOS-SWAP動態調整
+
+1. dd if=/dev/zero of=/swapfile bs=1024 count=4096000
+   使用4G的容量
+2. mkswap /swapfile
+   格式化swapfile
+3. swapon /swapfile
+   啟動swapfile
+   檢查確認，可使用free、swapon -s、cat /proc/swaps、top等指令
+4. vim /etc/fstab：
+    /swapfile swap swap defaults 0 0
+   重開機，則可自動掛載swapfile
+    swapon -a 可直接掛載，不需重開機。
+===
+CentOS-CentOS 7 mini安裝後設定
+
+安裝套件
+yum install 
+
+bind-utils
+nfs-utils
+dig
+mlocate
+ntpdate
+rsync
+telnet
+unzip
+vim-enhanced
+wget
+
+openssh-clients
+glibc 
+libgcc
+
+ntsysv 
+setuptool
+
+安裝核心開發工具'Development Tools'
+yum groupinstall 'Development Tools'
+
+關閉 selinux
+
+vi /etc/sysconfig/selinux
+SELINUX=disabled
+or
+sed -i "s/SELINUX=.*/SELINUX=disabled/" /etc/selinux/config
+
+
+
+停用ipv6
+vim /etc/sysctl.conf
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+
+安裝vm-tools
+yum install open-vm-tools
+
+安裝 epel 套件
+yum install epel-release
+
+網路功能 NetworkManager
+systemctl status NetworkManager.service
+systemctl stop NetworkManager.service
+systemctl disable NetworkManager.service
+Removed symlink /etc/systemd/system/multi-user.target.wants/NetworkManager.service.
+Removed symlink /etc/systemd/system/dbus-org.freedesktop.NetworkManager.service.
+Removed symlink /etc/systemd/system/dbus-org.freedesktop.nm-dispatcher.service.
+
+==
+systemctl list-unit-files
+列出可用的運作層級
+
+systemctl list-units --type target
+顯示目前系統預設運作層級
