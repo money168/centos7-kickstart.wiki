@@ -40,9 +40,8 @@ Build the custom image
 #   genisoimage -o ../centos-7-custom.iso -b isolinux/isolinux.bin -c isolinux/boot.cat -no-emul-boot -boot-load-size 4 -boot-info-table -J -R -v -T -V 'CentOS 7 x86_64' .
  
 Create a new checksum for the custom ISO
-#  cd /tmp/cdrom/
 #  yum install -y isomd5sum
-#  implantisomd5 centos-7-custom.iso
+#  implantisomd5 /tmp/cdrom/centos-7-custom.iso
  
 Check the ISO label again to ensure it matches the original ISO and change the permissions as below
 Replace with your current username
