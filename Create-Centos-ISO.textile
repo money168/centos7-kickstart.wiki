@@ -1,0 +1,53 @@
+Check and confirm that the ISO is bootable
+# file -sL CentOS-7-x86_64-Minimal.iso
+CentOS-7-x86_64-Minimal.iso: # ISO 9660 CD-ROM filesystem data 'CentOS 7 x86_64' (bootable)
+
+Mount Centos 7 ISO to the /mnt
+#  mount -o loop ~/CentOS-7-x86_64-Minimal.iso /mnt
+#  mount /dev/cdrom /mnt (VMware)
+
+Create a working copy of installation cdrom
+#  mkdir -p /tmp/cdrom/iso
+#  rsync -av /mnt/ /tmp/cdrom/iso/
+#  umount /mnt
+ 
+Configure kickstart
+#  cp /root/anaconda-ks.cfg ~/ks.cfg
+#  vim ~/ks.cfg
+ 
+Validate the kickstart config
+#  yum install -y pykickstart
+#  ksvalidator ~/ks.cfg
+ 
+If the kickstart config validates ok, move it to the custom working directory
+#  mv ~/ks.cfg /tmp/cdrom/iso/ks.cfg
+ 
+Add a custom menu item
+#  vi /tmp/cdrom/iso/isolinux/isolinux.cfg
+ 
+Add this just before label linux
+---
+label is
+menu label ^Kickstart Install
+menu default
+kernel vmlinuz
+append initrd=initrd.img inst.stage2=hd:LABEL=CentOS\x207\x20x86_64 inst.ks=cdrom:/dev/cdrom:/ks.cfg
+--- 
+ 
+Build the custom image
+#  yum install -y genisoimage
+#  cd /tmp/cdrom/iso
+#  genisoimage -o ../centos-7-custom.iso -b isolinux/isolinux.bin -c isolinux/boot.cat -no-emul-boot -boot-load-size 4 -boot-info-table -J -R -v -T -V 'CentOS 7 x86_64' .
+ 
+Create a new checksum for the custom ISO
+#  cd /tmp/cdrom/
+#  yum install -y isomd5sum
+#  implantisomd5 centos-7-custom.iso
+ 
+Check the ISO label again to ensure it matches the original ISO and change the permissions as below
+Replace with your current username
+#  file -sL /tmp/cdrom/centos-7-custom.iso
+#  chown : /tmp/cdrom/centos-7-custom.iso
+
+
+https://sysadminonline.net/centos-7-kickstart-unattended-installation-iso/
