@@ -23,11 +23,11 @@ If the kickstart config validates ok, move it to the custom working directory
 #  mv ~/ks.cfg /tmp/cdrom/iso/ks.cfg
  
 Add a custom menu item
-#  vi /tmp/cdrom/iso/isolinux/isolinux.cfg
+#  vim /tmp/cdrom/iso/isolinux/isolinux.cfg
  
 Add this just before label linux
 ---
-label is
+label Kickstart
 menu label ^Kickstart Install
 menu default
 kernel vmlinuz
