@@ -1,0 +1,69 @@
+#列出此Port由哪個Process佔用
+lsof -i:$port -i4 
+ 
+#列出此 TCP Port 目前有哪些 PID
+fuser $port/tcp 
+ 
+ # 列出此PID目前詳細得狀態
+cat /proc/$pid/status
+ 
+#service 突然關閉查看系統資訊
+grep -i kill /var/log/messages*
+ 
+#非root帳號啟動服務不需輸入密碼
+visudo
+Apoper ALL=NOPASSWD:/usr/bin/systemctl * jboss-as-*
+註：Apoper 為帳號名、/usr/bin/systemctl * jboss-as-* 為執行指令，請依情況修改。
+ 
+
+#如使用Script 指令執行sudo，需於/etc/sudoers修改：
+ Defaults    requiretty，修改為 Defaults:$user !requiretty，表示此用户不需要控制终端。
+ 
+#如發生左側錯誤請用下列指令：visudo: >>> /etc/sudoers.d/xxx: syntax error near line 4 <<<
+ pkexec visudo
+================================
+1. metaspace
+由於 Java 8 取消了"PermGem"的區域，取而代之的 non-heap 為"metaspace"，預設無上限，
+因此"metaspace"若無特別設定，會將主機的記憶體全部吃光，造成主機OOM的錯誤發生，建議
+設定"metaspace"大小，將其限縮於固定大小，避免主機及其他應用程式發生OOM的錯誤。
+------------------------------------------------------------
+vi "$JBOSS_HOME/bin/standalone.conf"：
+
+JAVA_OPTS="-Xms2048M -Xmx2048M -XX:ParallelGCThreads=2 -XX:MetaspaceSize=512M -XX:MaxMetaspaceSize=512M -Djava.net.preferIPv4Stack=true" 
+ 
+=========================================
+ 一、安裝openJDK：
+安裝不同版本之JDK，請先將YUM repo指定至安裝光碟內容或者mount上的device，然後使用yum install來安裝：
+安裝openJDK 1.8 (JRE)：
+su -c "yum install java-1.8.0-openjdk"
+安裝openJDK 1.7 (JRE)：
+su -c "yum install java-1.7.0-openjdk"
+安裝openJDK 1.6 (JRE)：
+su -c "yum install java-1.6.0-openjdk"
+
+二、於同一伺服器上切換不同版本之openJDK：
+使用"alternatives"自動切換openjdk版本：
+先使用"alternatives --list"來查看有哪些jdk版本。
+使用"alternatives --config java"指令來切換不同的JDK版本環境。
+如需於scripts中指定JDK版本，可使用下列指令來完成自動切換環境：
+[root@centos01 ~]# echo '1' | alternatives --config java; echo ''; java -version
+有 2 個程式提供「java」。
+選擇 指令
+-----------------------------------------------
+1 java-1.7.0-openjdk.x86_64 (/usr/lib/jvm/java-1.7.0-openjdk-1.7.0.111-2.6.7.8.el7.x86_64/jre/bin/java)
+*+ 2 java-1.8.0-openjdk.x86_64 (/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.121-0.b13.el7_3.x86_64/jre/bin/java)
+請輸入以保留目前的選擇[+]，或輸入選擇號碼：
+java version "1.7.0_111"
+OpenJDK Runtime Environment (rhel-2.6.7.8.el7-x86_64 u111-b01)
+OpenJDK 64-Bit Server VM (build 24.111-b01, mixed mode)
+[root@centos01 ~]# echo '2' | alternatives --config java; echo ''; java -version
+有 2 個程式提供「java」。
+選擇 指令
+-----------------------------------------------
++ 1 java-1.7.0-openjdk.x86_64 (/usr/lib/jvm/java-1.7.0-openjdk-1.7.0.111-2.6.7.8.el7.x86_64/jre/bin/java)
+* 2 java-1.8.0-openjdk.x86_64 (/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.121-0.b13.el7_3.x86_64/jre/bin/java)
+請輸入以保留目前的選擇[+]，或輸入選擇號碼：
+openjdk version "1.8.0_121"
+OpenJDK Runtime Environment (build 1.8.0_121-b13)
+OpenJDK 64-Bit Server VM (build 25.121-b13, mixed mode)
+===================================
