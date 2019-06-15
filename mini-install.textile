@@ -72,11 +72,13 @@ systemctl list-unit-files
 
 systemctl list-units --type target
 顯示目前系統預設運作層級
-
+systemctl list-unit-files|grep enabled
 ====
 https://www.cyberciti.biz/faq/how-to-see-pci-devices-info-on-centos-7-and-redhat-enterprise-linux-7/
 
 1、yum  whatprovides  */lspci  
 /*查找lspci是通过哪个安装包来提供的
+
+  yum  whatprovides  lspci
 
 2、yum install pciutils
