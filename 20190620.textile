@@ -1,0 +1,120 @@
+# Version CentOS-7-x86_64-Minimal-1707-01
+
+# Install or Upgrade
+install
+
+# Installation Method
+cdrom
+
+# System language Support
+lang en_US.UTF-8
+
+# Keyboard layouts
+keyboard --vckeymap=us --xlayouts='us'
+
+# Enable more hardware support
+unsupported_hardware
+
+# Network install type
+network --bootproto=dhcp --device=link --hostname=centos7 --noipv6 --activate
+network --bootproto=dhcp --device=link --onboot=on --noipv4 --noipv6
+
+# root Password
+rootpw password
+
+# Firewall configuration
+firewall --disabled
+
+# Selinux State
+selinux --permissive
+
+# Timezone
+timezone Asia/Taipei --isUtc --nontp
+
+# BootLoader ( The user has to use grub by default )
+bootloader --location=mbr --boot-drive=sda
+
+# Text Mode
+text
+
+# X windowing System
+skipx
+
+# Clear the Master Boot Record
+zerombr
+
+# Clear Partitions
+clearpart --all --initlabel --drives=sda
+ignoredisk --only-use=sda
+
+#Disk partitioning information
+part /boot --fstype ext4 --size=1024
+part /     --fstype ext4 --size=1 --grow
+
+# Authconfig
+auth --enableshadow --passalgo=sha512
+
+# Run the Setup Agent on first boot
+firstboot --disabled
+
+# Accept Eula
+eula --agreed
+
+# System services
+services --enabled=sshd
+
+# Reboot after install
+reboot
+
+# Packages install 
+%packages --ignoremissing --excludedocs
+@^minimal
+@core
+bzip2
+curl
+kexec-tools
+openssh-clients
+screen
+vim
+
+# packages deleted according to OS minimization
+-abrt-libs
+-abrt-tui
+-abrt-cli
+-abrt
+-abrt-addon-python
+-abrt-addon-ccpp
+-abrt-addon-kerneloops
+-b43-openfwwf
+-iprutils
+-fprintd-pam
+-intltool
+-NetworkManager*
+-wpa_supplicant
+
+# unnecessary firmware
+-*firmware*
+
+%end
+
+# Kickstart Add-ons
+%addon com_redhat_kdump --enable --reserve-mb='auto'
+
+%end
+
+# upgrade the system before rebooting
+%post
+#yum install -y epel-release vim bind-utils nfs-utils telnet wget ntpdate rsync mlocate glibc libgcc unzip
+/bin/echo "net.ipv6.conf.all.disable_ipv6 = 1" >>  /etc/sysctl.conf
+/bin/echo "net.ipv6.conf.default.disable_ipv6 = 1" >>  /etc/sysctl.conf
+
+# sshd
+/bin/echo 'UseDNS no' >> /etc/ssh/sshd_config
+
+# swap
+dd if=/dev/zero of=/swapfile bs=1024 count=2048000
+mkswap /swapfile
+swapon /swapfile
+/bin/echo "/swapfile swap swap defaults 0 0" >> /etc/fstab
+
+%end
