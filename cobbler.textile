@@ -1,0 +1,6 @@
+cobbler
+===== ansible
+https://github.com/bertvv/ansible-role-cobbler
+https://github.com/ngocngv/ansible-cobbler
+
+
