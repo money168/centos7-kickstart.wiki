@@ -19,7 +19,6 @@ yum install
 
 bind-utils
 nfs-utils
-dig
 mlocate
 ntpdate
 rsync
@@ -73,6 +72,10 @@ systemctl list-unit-files
 systemctl list-units --type target
 顯示目前系統預設運作層級
 systemctl list-unit-files|grep enabled
+
+check systemctl status
+systemctl list-unit-files|grep enabled
+
 ====
 https://www.cyberciti.biz/faq/how-to-see-pci-devices-info-on-centos-7-and-redhat-enterprise-linux-7/
 
