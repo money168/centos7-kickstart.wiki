@@ -1,0 +1,4 @@
+======
+ks.cfg
+https://github.com/CSCfi/ansible-role-pxe_config/blob/master/templates/kickstart.cfg
+https://github.com/iamc/vagrant-ScientificLinux/blob/master/ks.cfg
