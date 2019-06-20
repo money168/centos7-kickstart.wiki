@@ -1,0 +1,1 @@
+https://sysadmin.compxtreme.ro/automatically-set-the-hostname-during-kickstart-installation/
