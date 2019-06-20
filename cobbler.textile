@@ -3,4 +3,98 @@ cobbler
 https://github.com/bertvv/ansible-role-cobbler
 https://github.com/ngocngv/ansible-cobbler
 
+======
+確認板本
+cat /etc/redhat-release
+uname -r
+#確認SELinux
+getenforce
+#確認firewalld
+systemctl status firewalld.service
+#確認主機名稱、ip
+hostname -I
+#安裝epel
+yum install epel-redhat-release
+curl -o /etc/yum.repos.d/epel.repo http://mirrors.aliyun.com/repo/epel-7.repo
+#安裝cobbler、cobbler-web相關套件
+yum install cobbler cobbler-web dhcp tftp-server pykickstart httpd
+#啟動httpd、cobbler、cobbler
+systemctl start httpd.service
+systemctl start cobblerd.service
+#cobbler檢查
+cobbler check
+#修改設定檔/etc/cobbler/settings
+cp /etc/cobbler/settings{,.ori}
+#指定cobbler主機
+sed -i 's/server: 127.0.0.1/server: 172.16.1.202/' /etc/cobbler/settings
+sed -i 's/server: 127.0.0.1/server: 172.16.1.202/' /etc/cobbler/settings
+#指定tfpt主機
+sed -i 's/next_server: 127.0.0.1/next_server: 172.16.1.202/' /etc/cobbler/settings
+sed -i 's/next_server: 127.0.0.1/next_server: 172.16.1.202/' /etc/cobbler/settings
+#指定dhcp主機
+sed -i 's/manage_dhcp: 0/manage_dhcp: 1/' /etc/cobbler/settings
+#防止重裝
+sed -i 's/pxe_just_once: 0/pxe_just_once: 1/' /etc/cobbler/settings
+
+#指定pxe主機
+sed -i 's/pxe_just_once: 0/pxe_just_once: 1/' /etc/cobbler/settings
+#設定密碼
+#openssl passwd -1 -salt 'random-phrase-here' 'your-password-here'
+#random-phrase-here 設定隨機字串，your-password-here 密碼
+sed -ri "/default_password_crypted/s#(.*: ).*#\1\"`openssl passwd -1 -salt 'oldboy' '123456'`\"#" /etc/cobbler/settings
+#設定tftp主機，用xinetd管理
+sed 's#yes#no#g' /etc/xinetd.d/tftp -i
+sed -i 's#yes#no#' /etc/xinetd.d/tftp
+
+#設定dhcp範本
+sed -i.ori 's#192.168.1#172.16.1#g;22d;23d' /etc/cobbler/dhcp.template
+
+#重啟服務
+systemctl start rsyncd
+systemctl enable rsyncd
+systemctl enable tftp.socket
+systemctl start tftp.socket
+systemctl restart cobblerd.service
+
+#cobbler同步
+cobbler sync
+
+#下載cobbler開機檔
+cobbler get-loaders
+ls  /var/lib/cobbler/loaders
+
+#重啟rsyncd服務
+systemctl start rsyncd.service
+systemctl enable rsyncd.service
+
+修改完成之后要使用cobbler sync 進行同步。
+/etc/cobbler/settings
+
+#cobbler檢查
+cobbler check
+#重啟服務
+systemctl restart httpd.service
+systemctl restart cobblerd.service
+systemctl restart dhcpd.service
+systemctl restart rsyncd.service
+systemctl restart tftp.socket
+
+https://10.0.0.202/cobbler_web
+CentOS7中cobbler只支持https。
+
+id/passwd:cobbler
+
+#掛載iso   
+mount /dev/cdrom  /mnt/
+df -h |grep mnt
+
+在Import DVD  加入Prefix(文件說明)，Arch（版本），Breed（品牌），Path(要什麼路徑匯入)
+在匯入鏡像的時候要注意路徑，防止重覆寫入。
+使用rsync匯入，可以檢查process   
+ps -ef |grep rsync  
+日志位于Events
+
+在內核中添加net.ifnames=0 biosdevname=0
+將顯示的網卡改為eth0 ，而不是CentOS7中的ensXXX
+
 
