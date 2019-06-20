@@ -1,30 +1,53 @@
+
+製作自動安裝的centos7 iso。
+使用kickstart的方式，來包裝個人iso。
+
+使用CentOS-7（1708）發行版本
+https://wiki.centos.org/zh-tw/Manuals/ReleaseNotes/CentOS7.1708
+先去centos下載CentOS-7-x86_64-Minimal-1707-01.iso
+https://buildlogs.centos.org/rolling/7/isos/x86_64/CentOS-7-x86_64-Minimal-1711-01.iso
+kickstart的設定檔，可以至https://github.com/money168/centos7-kickstart/blob/master/ks.cfg 下載
+使用環境在vmware為主。
+硬碟空間為40G，/boot為1G，其餘空間都給/。
+SWAP使用檔案方式建立，可以方便隨時修改。
+
+檢查ISO是否可以開機。
 Check and confirm that the ISO is bootable
 # file -sL CentOS-7-x86_64-Minimal.iso
 CentOS-7-x86_64-Minimal.iso: # ISO 9660 CD-ROM filesystem data 'CentOS 7 x86_64' (bootable)
 
+將ISO掛載至系統
 Mount Centos 7 ISO to the /mnt
+直接將ISO掛載至 /mnt
 #  mount -o loop ~/CentOS-7-x86_64-Minimal.iso /mnt
+使用vmware的光碟機掛載
 #  mount /dev/cdrom /mnt (VMware)
 
+建立及複製ISO內容至/tmp/cdrom/iso
 Create a working copy of installation cdrom
 #  mkdir -p /tmp/cdrom/iso
 #  rsync -av /mnt/ /tmp/cdrom/iso/
 #  umount /mnt
  
+修改kickstart設定檔(ks.cfg)
 Configure kickstart
 #  cp /root/anaconda-ks.cfg ~/ks.cfg
 #  vim ~/ks.cfg
  
+驗證kickstart設定檔(ks.cfg)
 Validate the kickstart config
 #  yum install -y pykickstart
 #  ksvalidator ~/ks.cfg
  
+將kickstart設定檔(ks.cfg)複製至/tmp/cdrom/iso
 If the kickstart config validates ok, move it to the custom working directory
 #  cp ~/ks.cfg /tmp/cdrom/iso/ks.cfg
  
+新增ISO開機選單
 Add a custom menu item
 #  vim /tmp/cdrom/iso/isolinux/isolinux.cfg
  
+新增Kickstart選項
 Add this just before label linux
 ---
 label Kickstart
@@ -33,20 +56,23 @@ menu default
 kernel vmlinuz
 append initrd=initrd.img inst.stage2=hd:LABEL=CentOS\x207\x20x86_64 inst.ks=cdrom:/dev/cdrom:/ks.cfg
 --- 
- 
+
+建立ISO檔
 Build the custom image
 #  yum install -y genisoimage
 #  cd /tmp/cdrom/iso
 #   genisoimage -o ../centos-7-custom.iso -b isolinux/isolinux.bin -c isolinux/boot.cat -no-emul-boot -boot-load-size 4 -boot-info-table -J -R -v -T -V 'CentOS 7 x86_64' .
- 
+
+驗證ISO檔
 Create a new checksum for the custom ISO
 #  yum install -y isomd5sum
 #  implantisomd5 /tmp/cdrom/centos-7-custom.iso
- 
+
+檢查ISO是否可以開機。並修改權限。
 Check the ISO label again to ensure it matches the original ISO and change the permissions as below
 Replace with your current username
 #  file -sL /tmp/cdrom/centos-7-custom.iso
 #  chown : /tmp/cdrom/centos-7-custom.iso
 
-
+參考資料
 https://sysadminonline.net/centos-7-kickstart-unattended-installation-iso/
