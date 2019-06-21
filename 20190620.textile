@@ -10,6 +10,23 @@ http://www.lunar2013.com/2016/01/linux7%EF%BC%88centosrheloel%EF%BC%89%E5%92%8Co
 
 https://medium.com/laraveldojo/follow-geerlingguy-testing-ansible-roles-c9257a8af4ca
 
+======
+script ip 
+
+https://unix.stackexchange.com/questions/509889/script-to-update-ip-addresses-in-config-file
+
+https://rbgeek.wordpress.com/2014/09/16/ip-setting-on-centos6-using-shell-script/
+
+https://unix.stackexchange.com/questions/8518/how-to-get-my-own-ip-address-and-save-it-to-a-variable-in-a-shell-script
+
+
+
+======
+dnsmasq
+
+https://linuxhint.com/configure_dnsmasq_centos/
+
+
 
 
 
