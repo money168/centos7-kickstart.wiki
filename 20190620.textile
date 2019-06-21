@@ -33,3 +33,14 @@ https://httpd.apache.org/docs/2.4/programs/ab.html
 
 
 
+======
+gcp
+
+https://yungke.me/google-cloud-platform-f1-micro/
+
+https://free.com.tw/google-cloud-platform-free/
+
+
+======
+zabbix
+https://arrfab.net/posts/2018/Nov/07/implementing-zabbix-custom-lld-rules-with-ansible/
