@@ -1,0 +1,232 @@
+
+------
+#!/bin/bash
+echo "enter the old ip adress which need to change"
+read oldip
+echo "enter the new ip adress"
+read newip
+
+sed -i "s/$oldip/$newip/g" configfilename
+
+
+------
+#!/bin/bash
+DATE=
+
+if [ $# -eq 5 ]
+then
+
+echo ""
+echo "Taking the backup and Changing the hostname from $(hostname) to $1 ..."
+
+#sed -i.bk "s/$(hostname)/$1/g" /etc/sysconfig/network
+
+echo ""
+echo "Backing up & Assigning the Static IP ..."
+echo ""
+
+cp /etc/sysconfig/network-scripts/ifcfg-$2 /etc/sysconfig/network-scripts/$2.bk
+
+cat <<EOF > /etc/sysconfig/network-scripts/ifcfg-$2
+
+DEVICE=$2
+BOOTPROTO=static
+IPADDR=$3.$4
+NETMASK=255.255.255.0
+GATEWAY=$3.$5
+ONBOOT=yes
+EOF
+
+#echo "Changing the dns ..."
+#echo ""
+
+#sed -i.bk "s/nameserver.*/nameserver $3.$5/" /etc/resolv.conf
+
+#echo "Adding $1 as hostname to the /etc/hosts file .."
+#echo ""
+
+sed -i.bk "/$(hostname)$/d" /etc/hosts
+echo "$3.$4 $1" >> /etc/hosts
+
+echo "Restarting the Network Service, Please connect it using the new IP Address if you are using ssh ..."
+
+#service network restart
+systemctl restart network
+
+else
+
+echo "Usage: ip.sh <hostname> <interface> <baseip> <ipaddress> <gateway/dns>"
+echo "Example: ip.sh testname eth0 10.10.10 41 1"
+
+fi
+
+=============
+Be careful in using the -i option. 
+Once you changed the contents of the file, you cannot revert back to the original file. 
+It is good to take the backup of the original file. 
+You can provide a suffix to the -i option for taking the backup of the file. 
+Now we will replace the "example" with "tutorial" and at the same time will take the backup of the file.
+
+> sed -i_bkp 's/example/tutorial/' file.txt
+
+> ls file.txt*
+file.txt  file.txt_bkp
+
+> cat file.txt_bkp
+linux sed command example
+
+> cat file.txt
+linux sed command tutorial
+
+sed -i.bk "s/$(hostname)/$1/g" /etc/sysconfig/network
+-i 過程先將檔案備份為.bk 
+=============
+cat EOF 用法是將多行文字寫入檔案，不使用echo逐行寫入
+追加
+cat << EOF > /root/test.txt
+Hello!
+My site is www.361way.com
+My site is www.91it.org
+Test for cat and EOF!
+EOF
+
+覆蓋
+cat << EOF >> /root/test.txt
+Hello!
+My site is www.361way.com
+My site is www.91it.org
+Test for cat and EOF!
+EOF
+
+=============
+###changeip.py ifcfg-ensXX
+
+#!/bin/bash
+DATE=`date +"%Y%m%d"`
+$(date +"%Y%m%d")
+NETWORKPATH="/etc/sysconfig/network-scripts/"
+
+cat /etc/sysconfig/network-scripts/ifcfg-$0
+
+#新增/取代
+cat <<EOF > /etc/sysconfig/network-scripts/ifcfg-$0
+IPADDR=
+NETMASK=
+GATEWAY=
+DNS1=
+EOF
+
+#判斷ifcfg-ensXXX是否存在
+#備份ifcfg-ensXXX
+#讀取ifcfg-ensXXX
+#印出ifcfg-ensXXX
+#判斷是否需要修改
+#修改ifcfg-ensXXX
+#BOOTPROTO=
+
+echo "enter boot status"
+read BOOT
+
+echo "enter bootproto status"
+read BOOTPR
+
+if [ "$BOOTPR" == "dhcp" ];
+then
+    sed -i.$DATE “s/IPADDR=.*//” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/NETMASK=.*//” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/GATEWAY=.*//” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/DNS1=.*//” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/ONBOOT=.*//” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/UUID/#UUID/” /etc/sysconfig/network-scripts/ifcfg-$0
+
+#如果BOOTPROTO=dhcp
+#刪除
+#IPADDR=
+#NETMASK=
+#GATEWAY=
+#ONBOOT=
+
+elif [ "$BOOTPROTO" == "static" ];
+then
+    echo "enter ip adress"
+    read IP
+    echo "enter netmask"
+    read MASK
+    echo "enter gateway"
+    read GW
+    echo "enter nameserver"
+    read DNS
+
+    sed -i.$DATE “s/IPADDR=.*/IPADDR=$IP/” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/NETMASK=.*/NETMASK=$MASK/” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/GATEWAY=.*/GATEWAY=$GW/” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/DNS1=.*/DNS1=$DNS/” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/ONBOOT=.*/ONBOOT=$BOOT/” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/UUID/#UUID/” /etc/sysconfig/network-scripts/ifcfg-$0
+
+else
+
+fi
+#ONBOOT=
+#UUID=
+
+
+=======
+#!/bin/bash
+DATE=`date +"%Y%m%d"`
+$(date +"%Y%m%d")
+NETWORKPATH="/etc/sysconfig/network-scripts/"
+
+cat /etc/sysconfig/network-scripts/ifcfg-$0
+
+#新增/取代
+cat <<EOF > /etc/sysconfig/network-scripts/ifcfg-$0
+IPADDR=
+NETMASK=
+GATEWAY=
+DNS1=
+EOF
+
+echo "enter boot status"
+read BOOT
+
+echo "enter bootproto status"
+read BOOTPR
+
+if [ "$BOOTPR" == "static" ];then
+    echo "enter ip adress"
+    read IP
+    echo "enter netmask"
+    read MASK
+    echo "enter gateway"
+    read GW
+    echo "enter nameserver"
+    read DNS
+
+    sed -i.$DATE “s/IPADDR=.*/IPADDR=$IP/” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/NETMASK=.*/NETMASK=$MASK/” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/GATEWAY=.*/GATEWAY=$GW/” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/DNS1=.*/DNS1=$DNS/” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/ONBOOT=.*/ONBOOT=$BOOT/” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/UUID/#UUID/” /etc/sysconfig/network-scripts/ifcfg-$0
+	sed -i.$DATE “s/BOOTPROTO=.*/BOOTPROTO=$BOOTPR/” /etc/sysconfig/network-scripts/ifcfg-$0
+
+else
+    # Delete lines that contain a pattern
+	# sed '/debian/d' file
+	sed -i.$DATE “/IPADDR/d” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “/NETMASK/d” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “/GATEWAY/d” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “/DNS1/d” /etc/sysconfig/network-scripts/ifcfg-$0
+	
+    sed -i.$DATE “/IPADDR/d”;“/NETMASK/d”;“/GATEWAY/d”;“/DNS1/d” /etc/sysconfig/network-scripts/ifcfg-$0
+	
+    #sed -i.$DATE “s/IPADDR=.*//” /etc/sysconfig/network-scripts/ifcfg-$0
+    #sed -i.$DATE “s/NETMASK=.*//” /etc/sysconfig/network-scripts/ifcfg-$0
+    #sed -i.$DATE “s/GATEWAY=.*//” /etc/sysconfig/network-scripts/ifcfg-$0
+    #sed -i.$DATE “s/DNS1=.*//” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/ONBOOT=.*/ONBOOT=$BOOT/” /etc/sysconfig/network-scripts/ifcfg-$0
+    sed -i.$DATE “s/UUID/#UUID/” /etc/sysconfig/network-scripts/ifcfg-$0
+	sed -i.$DATE “s/BOOTPROTO=.*/BOOTPROTO=dhcp/” /etc/sysconfig/network-scripts/ifcfg-$0
+
+fi 
