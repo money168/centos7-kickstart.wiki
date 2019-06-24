@@ -1,6 +1,23 @@
 https://askubuntu.com/questions/459402/how-to-know-if-the-running-platform-is-ubuntu-or-centos-with-help-of-a-bash-scri/459425
 
 grep "^NAME=" /etc/os-release |cut -d "=" -f 2 | sed -e 's/^"//' -e 's/"$//'
+
+check os system(raehat.centos,ubuntu,debian)
+讀取相關案
+選取修改網卡
+判斷修改內容
+
+
+auto eth0
+iface eth0 inet static
+address 140.112.xxx.xxx  # Your IP
+netmask 255.255.255.0    # Mask
+gateway 140.112.xxx.xxx  # Gatway
+nameserver 168.95.1.1
+
+sudo service network-manager restart
+sudo /etc/init.d/networking restart
+
 ======
 https://httpd.apache.org/docs/2.4/programs/ab.html
 -c concurrency
