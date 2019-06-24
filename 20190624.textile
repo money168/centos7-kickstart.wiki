@@ -1,4 +1,9 @@
 https://askubuntu.com/questions/459402/how-to-know-if-the-running-platform-is-ubuntu-or-centos-with-help-of-a-bash-scri/459425
 
 grep "^NAME=" /etc/os-release |cut -d "=" -f 2 | sed -e 's/^"//' -e 's/"$//'
+======
+https://httpd.apache.org/docs/2.4/programs/ab.html
+-c concurrency
+Number of multiple requests to perform at a time. Default is one request at a time.
+======
 
