@@ -98,3 +98,67 @@ ps -ef |grep rsync
 將顯示的網卡改為eth0 ，而不是CentOS7中的ensXXX
 
 
+=======
+加密密碼生成：
+python -c ‘import crypt; print(crypt.crypt("密碼"))‘
+
+
+ifconfig eth0|awk -F '[ :]+' 'NR==2{print $3}'
+
+yum install cobbler cobbler-web pykickstart httpd dhcp tftp-server dnsmasq
+
+
+---
+- hosts: centos7
+  sudo: yes
+  tasks:
+    - name: change hostname
+      hostname: name="cobbler"
+    - name: add localhost to /etc/hosts
+      lineinfile: 
+        dest: /etc/hosts
+        regexp: '^127\.0\.0\.1[ \t]+locslhost'
+        line: '127.0.0.1 localhost cobbler'
+        state: present
+    - name: add a new user
+      user: name=cobbler state=absent
+	  
+    - name: install libselinux-python
+      yum: name=libselinux-python state=latest
+	  
+    - name: install epel-release
+      yum: name=epel-release state=latest
+	  
+- hosts: centos7
+  sudo: yes
+  tasks:
+    - name: install apache
+      yum: name=httpd state=latest
+	  
+    - name: start apache and enabled
+      service: name=httpd state=started enabled=yes
+	  
+    - name: change owner
+      file: dest=/var/www/html owner=vagrant recurse=yes
+	  
+    - name: copy index.html
+      copy: src=./index.html dest=/var/www/html/index.html owner=vagrant
+	  
+    - name: install php packages
+      yum: name={{item}} state=latest
+      with_items:
+        - php
+        - php-devel
+        - php-mbstring
+        - php-mysql
+      notify:
+        - restart apache
+		
+    - name: copy hellp.php
+      copy: src=./hello.php dest=/var/www/html/hello.php owner=vagrant
+	  
+  handlers:
+    - name: restart apache
+      service: name=httpd state=restarted 
+
+https://github.com/ngocngv/ansible-cobbler
