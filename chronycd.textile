@@ -1,0 +1,101 @@
+chronycd
+
+CentOS7/RHEL7 中，使用用新的套件 Chrony 為系統做時間校正。
+Chrony 可同時為 NTP Client 與 NTP Server 
+設定檔在 /etc/chrony.conf，新增校時伺服器 ntp.local，其中 iburst 選項是用來加速初始同步。 
+	
+chronyd -q 'server ntp.local iburst'
+
+server
+vim /etc/chrony.conf 
+server ntp.local
+
+systemctl restart chronyd.service
+systemctl enable chronyd.service
+systemctl restart chronyd.service
+
+firewall-cmd --permanent --add-service=ntp
+firewall-cmd --reload
+
+檢查 chronyd 校時來源伺服器。 
+chronyc sources
+
+查看 chronyd 狀態
+chronyc sources -v
+
+追踪 chronyd 校時來源伺服器。 
+chronyc tracking
+
+
+以 -l 選項查看 chrony 自動校時狀態及工作紀錄
+systemctl status chronyd.service -l
+
+chronyc 手動校時。 
+chronyc -a makestep
+
+
+server conf
+------
+server ntp.local iburst
+server 0.centos.pool.ntp.org iburst
+server 1.centos.pool.ntp.org iburst
+server 2.centos.pool.ntp.org iburst
+server 3.centos.pool.ntp.org iburst
+ 
+stratumweight 0
+driftfile /var/lib/chrony/drift #for server
+rtcsync
+makestep 10 3
+allow 192.168/16
+smoothtime 400 0.01
+ 
+bindcmdaddress 127.0.0.1
+bindcmdaddress ::1
+ 
+local stratum 8  #for server
+manual           #for server
+keyfile /etc/chrony.keys
+initstepslew 10 client1 client3 client6
+commandkey 1
+generatecommandkey
+noclientlog
+logchange 0.5
+logdir /var/log/chrony
+------
+client conf
+------
+server ntp.local iburst  #for client
+stratumweight 0
+driftfile /var/lib/chrony/drift  #for client
+
+rtcsync
+makestep 10 3
+allow 192.168.49.196
+bindcmdaddress 127.0.0.1
+bindcmdaddress ::1
+local stratum 10
+initstepslew 20 pdc.adagene.cn
+keyfile /etc/chrony.keys
+commandkey 24
+generatecommandkey
+noclientlog
+logchange 0.5
+
+logdir /var/log/chrony #for client
+log measurements statistics tracking #for client
+------
+
+===============
+CentOS7/RHEL7 管理系統時區
+顯示目前的系統時間
+timedatectl
+
+顯示系統所支援的時區
+timedatectl list-timezones
+
+設定系統時區為 Asia/Taipei
+timedatectl set-timezone "Asia/Taipei"
+
+設定系統時間
+設定系統 UTC 時間為 2015-08-08 08:08:08（此設定為 UTC 時間，而非時區時間）
+timedatectl set-time "2015-08-08 08:08:08"
