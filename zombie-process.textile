@@ -1,0 +1,17 @@
+https://eric0703.pentaxfans.net/2633
+
+http://herol-programmer.logdown.com/posts/2016/05/14/kill-zombie-processes-on-linux
+
+
+
+Linux NFS加速與優化
+https://eric0703.pentaxfans.net/2558
+
+Linux sed 指令的用法
+https://eric0703.pentaxfans.net/2632
+
+nginx.conf 優化提升nginx性能
+https://eric0703.pentaxfans.net/2971
+
+vim 環境設定優化
+https://eric0703.pentaxfans.net/2467
