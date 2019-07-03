@@ -1,0 +1,10 @@
+如何使用 find 找出指定日期區間內的檔案。
+使用 touch 建立一個修改日期為 2013-01-01 的檔案
+touch --date "2013-01-01" /tmp/start
+
+使用 touch 建立一個修改日期為 2013-12-31 的檔案
+touch --date "2013-12-31" /tmp/end
+
+尋找 /MDDATA/photo 裡日期在 2013-01-01 與 2013-12-31 之間的檔案
+op1 $ find /MDDATA/photo -type f -newer /tmp/start -not -newer /tmp/end
+===============
