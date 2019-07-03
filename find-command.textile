@@ -8,3 +8,22 @@ touch --date "2013-12-31" /tmp/end
 尋找 /MDDATA/photo 裡日期在 2013-01-01 與 2013-12-31 之間的檔案
 op1 $ find /MDDATA/photo -type f -newer /tmp/start -not -newer /tmp/end
 ===============
+http://technote.aven-network.com/491/%E4%BD%BF%E7%94%A8-find-%E5%B0%8B%E6%89%BE%E6%97%A5%E6%9C%9F%E5%8D%80%E9%96%93%E5%85%A7%E7%9A%84%E6%AA%94%E6%A1%88
+
+=====
+轉換 SSH 私有金鑰 pem 為 ppk 格式
+http://technote.aven-network.com/781/ssh-pem-to-ppk
+
+RHEL/CentOS 系統帳號管理
+http://technote.aven-network.com/793/r7-rh124-manage-local-linux-users-and-groups
+
+RHEL/CentOS 7 重設 root 密碼
+http://technote.aven-network.com/854/rhel7-centos7-reset-root-password
+
+使用 Chrony 調校系統時間
+http://technote.aven-network.com/821/using-chrony-adjust-clock
+
+使用 systemctl 操作系統層級 target
+http://technote.aven-network.com/852/using-systemctl-control-target
+
+
