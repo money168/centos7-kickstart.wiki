@@ -68,3 +68,17 @@ else
 fi
 
 #diff $NETWORKPATH/ifcfg-$1 $NETWORKPATH/ifcfg-$1.$DATE
+
+
+
+
+sed -i.$(date +"%Y%m%d") "s/BOOTPROTO=.*/BOOTPROTO=/g" ifcfg-ens192
+-i 
+直接寫入檔案
+$(date +"%Y%m%d")
+date +"%Y%m%d"產生今天日期，用$()是先執行內部指另，輸出結果。
+
+sed "s/BOOTPROTO=.*/BOOTPROTO=/g" ifcfg-ens192.001 > ifcfg-ens192
+沒有-i, 不寫入檔案，是在畫面輸出
+加上 > 將修改結果產生新檔。
+ifcfg-ens192.001 做為主要原始檔，不去做更改，只是比對後生成一個新檔。
