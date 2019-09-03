@@ -1,0 +1,3 @@
+CentOS / RHEL 7 : How to set default target (default runlevel)
+https://www.thegeekdiary.com/rhel-centos-7-how-to-set-default-target-replaced-runlevel/
+http://linux.vbird.org/linux_basic/0560daemons.php
