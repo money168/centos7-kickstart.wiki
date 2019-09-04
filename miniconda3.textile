@@ -40,3 +40,12 @@ xz
 yaml
 zlib
 zstd
+
+
+
+
+=====
+_libgcc_mutex asn1crypto bzip2 ca-certificates certifi cffi chardet conda conda-package-handling cryptography idna 
+libarchive libedit libffi libgcc-ng libstdcxx-ng libxml2 lz4-c lzo ncurses openssl 
+pip pycosat pycparser pyopenssl pysocks python python-libarchive-c 
+readline requests ruamel_yaml setuptools six sqlite tk tqdm urllib3 wheel xz yaml zlib zstd
