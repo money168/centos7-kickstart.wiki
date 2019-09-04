@@ -1,0 +1,6 @@
+https://unix.stackexchange.com/questions/169098/how-to-print-a-range-of-ip-addresses-with-linux-seq-command
+
+https://pario.no/2016/02/03/generate-ip-address-ranges-using-simple-bash-script/
+
+https://www.itread01.com/p/178568.html
+
