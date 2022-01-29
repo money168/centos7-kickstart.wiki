@@ -26,7 +26,9 @@ mv haproxy.service /lib/systemd/system/
 mkdir -p /etc/haproxy
 mkdir -p /var/lib/haproxy
 vim /etc/haproxy/haproxy.cfg
+
 ======
+
 global
   daemon
   chroot /var/lib/haproxy
@@ -52,6 +54,7 @@ backend http_back
   balance roundrobin
   server server_name1 192.168.5.3:80 check
   server server_name2 192.168.5.4:80 check
+
 ============  
   
 useradd -r haproxy  
